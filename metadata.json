@@ -1,0 +1,6 @@
+{
+  "name": "롯데주류 테이블 판촉 게임 5종",
+  "description": "새로·레몬진·클라우드 브랜드 굿즈 판촉 행사를 위한 가로형 태블릿 터치 게임 5종 및 관리자 설정 웹앱",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

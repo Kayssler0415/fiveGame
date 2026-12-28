@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "롯데주류 테이블 판촉 게임 5종",
+  "short_name": "판촉게임5종",
+  "description": "새로·레몬진·클라우드 브랜드 굿즈 판촉 행사를 위한 가로형 태블릿 터치 게임 5종",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#F4F6F8",
+  "theme_color": "#0D9488",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

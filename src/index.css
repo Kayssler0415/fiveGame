@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans KR", "Outfit", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", "Noto Sans KR", system-ui, sans-serif;
+}
+
+@layer base {
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Noto Sans KR", "Outfit", system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mascot & Game Animations (compositor-only: transform & opacity) */
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes float-bob-slow {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+@keyframes tail-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes tail-sway-alt {
+  0%, 100% { transform: rotate(6deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+@keyframes ear-twitch {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-7deg); }
+  96% { transform: rotate(4deg); }
+}
+
+@keyframes eye-blink {
+  0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+  48%, 98% { transform: scaleY(0.1); }
+}
+
+@keyframes squash-hop {
+  0%, 100% { transform: scale(1, 1) translateY(0); }
+  25% { transform: scale(1.06, 0.93) translateY(3px); }
+  55% { transform: scale(0.95, 1.07) translateY(-14px); }
+  80% { transform: scale(1.03, 0.97) translateY(0); }
+}
+
+@keyframes cloud-puff {
+  0%, 100% { transform: scale(1) translateY(0px); }
+  50% { transform: scale(1.04) translateY(-5px); }
+}
+
+@keyframes bubble-rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.85; }
+  100% { transform: translateY(-95px) scale(1.15); opacity: 0; }
+}
+
+@keyframes cap-fly {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  45% { transform: translateY(-140px) rotate(220deg) scale(1.3); opacity: 1; }
+  100% { transform: translateY(-200px) rotate(420deg) scale(0.8); opacity: 0; }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.75); opacity: 0; }
+  70% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg) scale(1.05); }
+  40% { transform: rotate(9deg) scale(1.05); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(4deg); }
+}
+
+@keyframes pointer-tick {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(-18deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(520px) rotate(640deg); opacity: 0; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes bottle-shake {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  20% { transform: rotate(-7deg) translateX(-4px); }
+  40% { transform: rotate(7deg) translateX(4px); }
+  60% { transform: rotate(-5deg) translateX(-3px); }
+  80% { transform: rotate(5deg) translateX(3px); }
+}
+
+@keyframes cap-reveal-pop {
+  0% { transform: translateY(48px) scale(0.45) rotate(-160deg); opacity: 0; }
+  60% { transform: translateY(-22px) scale(1.16) rotate(12deg); opacity: 1; }
+  100% { transform: translateY(-6px) scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes droplet-fly {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx, -70px), var(--dy, -40px)) scale(0.4); opacity: 0; }
+}
+
+@keyframes impact-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-5px, 3px); }
+  50% { transform: translate(5px, -3px); }
+  75% { transform: translate(-3px, -2px); }
+}
+
+@keyframes speed-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.anim-float { animation: float-bob 2.8s ease-in-out infinite; }
+.anim-float-slow { animation: float-bob-slow 3.6s ease-in-out infinite; }
+.anim-tail { transform-origin: 50% 80%; animation: tail-sway 2.6s ease-in-out infinite; }
+.anim-tail-alt { transform-origin: 50% 80%; animation: tail-sway-alt 3s ease-in-out infinite; }
+.anim-ear { transform-origin: 50% 90%; animation: ear-twitch 4.2s ease-in-out infinite; }
+.anim-blink { transform-box: fill-box; transform-origin: center; animation: eye-blink 4.6s ease-in-out infinite; }
+.anim-hop { transform-origin: bottom center; animation: squash-hop 1.9s ease-in-out infinite; }
+.anim-cloud { transform-origin: center; animation: cloud-puff 3.1s ease-in-out infinite; }
+.anim-bubble { animation: bubble-rise 2.4s ease-in infinite; }
+.anim-cap-fly { animation: cap-fly 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.anim-pop-in { animation: pop-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-wiggle { animation: wiggle 0.55s ease-in-out; }
+.anim-pointer-tick { transform-origin: 50% 10%; animation: pointer-tick 0.14s ease-out; }
+.anim-confetti { animation: confetti-fall 2.6s linear infinite; }
+.anim-pulse-ring { animation: pulse-ring 1.6s ease-out infinite; }
+.anim-bottle-shake { animation: bottle-shake 0.55s ease-in-out; }
+.anim-cap-reveal { animation: cap-reveal-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-droplet { animation: droplet-fly 0.65s ease-out forwards; }
+.anim-impact { animation: impact-shake 0.2s ease-out; }
+.anim-speed-pulse { animation: speed-pulse 0.35s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float, .anim-float-slow, .anim-tail, .anim-tail-alt, .anim-ear,
+  .anim-blink, .anim-hop, .anim-cloud, .anim-bubble, .anim-confetti,
+  .anim-pulse-ring {
+    animation: none !important;
+  }
+}
+
+/* Custom clean scrollbars for admin drawers */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.32);
+}
