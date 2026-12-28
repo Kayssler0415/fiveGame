@@ -1,5 +1,17 @@
 export type BrandId = 'saero' | 'lemonjin' | 'kloud' | 'all';
-export type GameId = 'rps' | 'lemon' | 'foam' | 'cap' | 'roulette' | 'capDuel';
+export type GameId =
+  | 'rps'
+  | 'lemon'
+  | 'foam'
+  | 'cap'
+  | 'roulette'
+  | 'capDuel'
+  | 'bombCap'
+  | 'zeroTimer'
+  | 'cupShuffle'
+  | 'whackLemon'
+  | 'reactionDuel'
+  | 'memoryPair';
 export type GameMode = 'draw' | 'skill';
 
 export type PrizeIconKey =

@@ -15,9 +15,18 @@ import { GameFoam } from './components/games/GameFoam';
 import { GameCapFlick } from './components/games/GameCapFlick';
 import { GameCapDuel } from './components/games/GameCapDuel';
 import { GameRoulette } from './components/games/GameRoulette';
+import { GameBombCap } from './components/games/GameBombCap';
+import { GameZeroTimer } from './components/games/GameZeroTimer';
+import { GameCupShuffle } from './components/games/GameCupShuffle';
+import { GameWhackLemon } from './components/games/GameWhackLemon';
+import { GameReactionDuel } from './components/games/GameReactionDuel';
+import { GameMemoryPair } from './components/games/GameMemoryPair';
 import { useOnlineStatus, usePWAInstall } from './hooks/usePWAInstall';
 
 type AppView = 'lobby' | 'playing' | 'reward';
+type LobbyFilter = 'all' | 'draw' | 'skill' | 'party';
+
+const PARTY_IDS: GameId[] = ['capDuel', 'bombCap', 'reactionDuel'];
 
 export default function App() {
   const [store, setStore] = useState<AppStoreState>(() => loadStoreState());
@@ -28,6 +37,7 @@ export default function App() {
   const [rewardOutcome, setRewardOutcome] = useState<RewardOutcome | null>(null);
   const [showAdmin, setShowAdmin] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [lobbyFilter, setLobbyFilter] = useState<LobbyFilter>('all');
 
   const isOnline = useOnlineStatus();
   const { isInstallable, isInstalled, install } = usePWAInstall();
@@ -237,8 +247,8 @@ export default function App() {
         {/* VIEW 1: Landscape Tablet Game Lobby */}
         {view === 'lobby' && (
           <div className="w-full h-full flex flex-col justify-between p-5 md:p-7 gap-4">
-            {/* Hero Banner featuring all 3 Brand Mascots & unified palette */}
-            <div className="relative flex items-center justify-between px-7 py-5 rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden shrink-0">
+            {/* Compact Hero + Quick Category Filter Bar */}
+            <div className="relative flex flex-wrap items-center justify-between gap-4 px-6 py-4 rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden shrink-0">
               <div
                 className="pointer-events-none absolute inset-0 opacity-45"
                 style={{
@@ -246,38 +256,68 @@ export default function App() {
                     'radial-gradient(circle at 12% 50%, #CCFBF1 0%, transparent 40%), radial-gradient(circle at 72% 40%, #FEF08A 0%, transparent 38%), radial-gradient(circle at 92% 65%, #FDE68A 0%, transparent 36%)',
                 }}
               />
-              <div className="relative z-10 max-w-xl">
-                <p className="text-xs md:text-sm font-bold text-teal-700 tracking-wide">
-                  새로 · 레몬진 · 클라우드 브랜드 굿즈 이벤트
+              <div className="relative z-10">
+                <p className="text-xs font-bold text-teal-700 tracking-wide">
+                  새로 · 레몬진 · 클라우드 브랜드 굿즈 이벤트 (총 {GAME_ORDER.length}종)
                 </p>
-                <h1 className="mt-1 text-2xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                <h1 className="mt-0.5 text-2xl md:text-3xl font-black text-slate-900 tracking-tight leading-tight">
                   원하는 테이블 게임을 선택하세요
                 </h1>
-                <p className="mt-1.5 text-sm text-slate-600">
-                  추첨형 3종 · 실력형 2종 · 2인 대결 1종 — 터치 한 번으로 바로 시작하고 브랜드 굿즈를 받아 가세요.
-                </p>
+                <div className="mt-2.5 flex items-center gap-1 p-1 rounded-xl bg-slate-100/90 border border-slate-200 w-fit">
+                  {(
+                    [
+                      { id: 'all', label: `전체 ${GAME_ORDER.length}` },
+                      { id: 'draw', label: '추첨·복불복' },
+                      { id: 'skill', label: '실력형' },
+                      { id: 'party', label: '2인·파티' },
+                    ] as Array<{ id: LobbyFilter; label: string }>
+                  ).map((f) => (
+                    <button
+                      key={f.id}
+                      onClick={() => {
+                        soundEngine.playTap();
+                        setLobbyFilter(f.id);
+                      }}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
+                        lobbyFilter === f.id
+                          ? 'bg-slate-900 text-white shadow-sm'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div className="relative z-10 hidden sm:flex items-end -space-x-3 shrink-0 pr-2">
                 <div className="flex flex-col items-center">
-                  <SaerogumiMascot size={92} mood="happy" />
-                  <span className="text-[11px] font-black text-teal-800 -mt-1">새로구미</span>
+                  <SaerogumiMascot size={78} mood="happy" />
+                  <span className="text-[10px] font-black text-teal-800 -mt-1">새로구미</span>
                 </div>
                 <div className="flex flex-col items-center -translate-y-1">
-                  <LemontokMascot size={98} mood="excited" />
-                  <span className="text-[11px] font-black text-yellow-800 -mt-1">레몬톡</span>
+                  <LemontokMascot size={84} mood="excited" />
+                  <span className="text-[10px] font-black text-yellow-800 -mt-1">레몬톡</span>
                 </div>
                 <div className="flex flex-col items-center">
-                  <KloudyMascot size={92} mood="happy" />
-                  <span className="text-[11px] font-black text-amber-900 -mt-1">클라우디</span>
+                  <KloudyMascot size={78} mood="happy" />
+                  <span className="text-[10px] font-black text-amber-900 -mt-1">클라우디</span>
                 </div>
               </div>
             </div>
 
-            {/* 6 Game Cards in a crisp balanced 2x3 Horizontal Tablet Grid */}
-            <div className="flex-1 min-h-0 grid grid-cols-2 md:grid-cols-3 gap-4 overflow-y-auto thin-scroll">
-              {GAME_ORDER.map((gid, idx) => {
-                const game = store.games[gid];
+            {/* 12 Game Cards in a crisp scrollable 4-Column Landscape Tablet Grid */}
+            <div className="flex-1 min-h-0 overflow-y-auto thin-scroll pr-1">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 pb-2">
+                {GAME_ORDER.filter((gid) => {
+                  const g = store.games[gid];
+                  if (lobbyFilter === 'all') return true;
+                  if (lobbyFilter === 'draw') return g.mode === 'draw';
+                  if (lobbyFilter === 'skill') return g.mode === 'skill';
+                  return PARTY_IDS.includes(gid);
+                }).map((gid) => {
+                  const idx = GAME_ORDER.indexOf(gid);
+                  const game = store.games[gid];
                 const availCount = getAvailablePrizes(game).length;
                 const totalStock = game.prizes.reduce((s, p) => s + Math.max(0, p.stock), 0);
                 const meta =
@@ -303,16 +343,16 @@ export default function App() {
                     style={{ borderColor: meta.border }}
                   >
                     {/* Top Index + Brand/Mode Text (Zero-pill clean typography) */}
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-500 w-full">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 w-full">
                       <span style={{ color: meta.primary }}>
-                        0{idx + 1} · {meta.brandLabel}
+                        {String(idx + 1).padStart(2, '0')} · {meta.brandLabel}
                       </span>
-                      <span>{game.mode === 'draw' ? '추첨형' : '실력형'}</span>
+                      <span>{PARTY_IDS.includes(gid) ? '파티·대결' : game.mode === 'draw' ? '추첨형' : '실력형'}</span>
                     </div>
 
                     {/* Center Mascot Stage */}
                     <div
-                      className="my-2 flex-1 min-h-[82px] rounded-2xl flex items-center justify-center overflow-hidden transition-transform group-hover:scale-[1.03]"
+                      className="my-2 h-24 rounded-2xl flex items-center justify-center overflow-hidden transition-transform group-hover:scale-[1.03]"
                       style={{
                         background:
                           game.brand === 'all'
@@ -320,18 +360,18 @@ export default function App() {
                             : meta.softBg,
                       }}
                     >
-                      <BrandMascot brand={game.brand} mood="idle" size={96} />
+                      <BrandMascot brand={game.brand} mood="idle" size={84} />
                     </div>
 
                     {/* Game Title & Info */}
                     <div>
-                      <h2 className="text-lg md:text-xl font-black text-slate-900 leading-snug">
+                      <h2 className="text-base md:text-lg font-black text-slate-900 leading-snug truncate">
                         {game.shortTitle}
                       </h2>
-                      <p className="mt-1 text-xs text-slate-600 line-clamp-2">
+                      <p className="mt-0.5 text-[11px] text-slate-600 truncate">
                         {game.subtitle}
                       </p>
-                      <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-500 tabular-nums">
+                      <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-500 tabular-nums">
                         <span>{game.durationText}</span>
                         <span className={availCount === 0 ? 'text-rose-600' : 'text-slate-700'}>
                           {availCount === 0 ? '재고 소진' : `굿즈 ${totalStock}개`}
@@ -341,6 +381,7 @@ export default function App() {
                   </button>
                 );
               })}
+              </div>
             </div>
 
             {/* Legal Drinking Warning Footer */}
@@ -378,6 +419,24 @@ export default function App() {
             )}
             {activeGame.id === 'roulette' && (
               <GameRoulette game={activeGame} onComplete={handleGameComplete} />
+            )}
+            {activeGame.id === 'bombCap' && (
+              <GameBombCap game={activeGame} onComplete={handleGameComplete} />
+            )}
+            {activeGame.id === 'zeroTimer' && (
+              <GameZeroTimer game={activeGame} onComplete={handleGameComplete} />
+            )}
+            {activeGame.id === 'cupShuffle' && (
+              <GameCupShuffle game={activeGame} onComplete={handleGameComplete} />
+            )}
+            {activeGame.id === 'whackLemon' && (
+              <GameWhackLemon game={activeGame} onComplete={handleGameComplete} />
+            )}
+            {activeGame.id === 'reactionDuel' && (
+              <GameReactionDuel game={activeGame} onComplete={handleGameComplete} />
+            )}
+            {activeGame.id === 'memoryPair' && (
+              <GameMemoryPair game={activeGame} onComplete={handleGameComplete} />
             )}
           </div>
         )}

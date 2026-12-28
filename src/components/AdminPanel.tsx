@@ -349,8 +349,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           {/* TAB 1: Prizes, Probabilities, Skill Thresholds */}
           {tab === 'prizes' && (
             <div className="space-y-6">
-              {/* Game Selector Bar */}
-              <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
+              {/* Game Selector Bar (12 games in 2 neat rows) */}
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
                 {GAME_ORDER.map((gid, idx) => {
                   const g = state.games[gid];
                   const active = gid === selectedGameId;
@@ -362,14 +362,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         soundEngine.playTap();
                         setSelectedGameId(gid);
                       }}
-                      className={`p-3.5 rounded-2xl text-left transition-all border ${
+                      className={`p-3 rounded-2xl text-left transition-all border ${
                         active
                           ? 'bg-slate-900 text-white border-slate-900 shadow-md'
                           : 'bg-white text-slate-800 border-slate-200 hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-center justify-between text-xs opacity-75">
-                        <span className="font-bold">0{idx + 1}</span>
+                        <span className="font-bold">{String(idx + 1).padStart(2, '0')}</span>
                         <span>{g.mode === 'draw' ? '추첨형' : '실력형'}</span>
                       </div>
                       <p className="mt-1 text-sm font-black truncate">{g.shortTitle}</p>

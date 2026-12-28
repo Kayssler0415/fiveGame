@@ -1,7 +1,7 @@
 import { createDefaultState, GAME_ORDER } from '../data/defaults';
 import type { AppStoreState, GameConfig, GameId, PlayLogEntry, PrizeItem } from '../types';
 
-const STORAGE_KEY = 'lotte_promo_games_state_v2';
+const STORAGE_KEY = 'lotte_promo_games_state_v3';
 
 export function loadStoreState(): AppStoreState {
   try {
